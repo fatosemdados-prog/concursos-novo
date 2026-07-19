@@ -180,7 +180,7 @@ export default async function FiltroPage({
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {posts.map((post) => {
+            {posts.map((post: any) => {
               // IMAGEM CURINGA APLICADA AQUI
               const imageUrl = post._embedded?.['wp:featuredmedia']?.[0]?.source_url || '/curinga.jpg';
               
