@@ -6,7 +6,7 @@ import Footer from "@/components/Footer"; // Importando o Footer
 import CookieBanner from "@/components/CookieBanner"; // Importando o Aviso de Cookies
 
 export const metadata: Metadata = {
-  title: "Portal FiiBrasil",
+  title: "Portal Clube do Concurseiro",
   description: "Carreira, educação e investimentos",
 };
 

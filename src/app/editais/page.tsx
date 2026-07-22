@@ -28,7 +28,7 @@ interface Post {
 async function getEditaisAbertos(): Promise<Post[]> {
   try {
     // Aumentei para 100 para garantir que pega um bom volume de editais recentes
-    const url = 'https://fiibrasil.com/wp-json/wp/v2/posts?categories=15009&per_page=100&_embed';
+    const url = 'https://clubedoconcurseiro.com.br/wp-json/wp/v2/posts?categories=15009&per_page=100&_embed';
     const res = await fetch(url, { next: { revalidate: 3600 } }); // Cache de 1 hora
     
     if (!res.ok) return [];

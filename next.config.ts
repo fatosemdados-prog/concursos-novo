@@ -1,13 +1,11 @@
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
-  // Esta configuração autoriza o Next.js a otimizar imagens de qualquer domínio HTTPS
-  // Isso impede que imagens do seu WordPress ou de sites como Unsplash sejam bloqueadas.
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   images: {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: '**',
+        hostname: 'clubedoconcurseiro.com.br',
+        pathname: '/**',
       },
     ],
   },

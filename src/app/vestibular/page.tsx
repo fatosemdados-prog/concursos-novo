@@ -9,7 +9,7 @@ const ID_VESTIBULAR = 16; // COLOQUE AQUI O ID DA SUA CATEGORIA "VESTIBULAR"
 async function getVestibularPosts() {
   try {
     // Busca 13 posts: 1 para o super destaque e 12 para o feed
-    const res = await fetch(`https://fiibrasil.com/wp-json/wp/v2/posts?categories=${ID_VESTIBULAR}&per_page=13&_embed`, { 
+    const res = await fetch(`https://clubedoconcurseiro.com.br/wp-json/wp/v2/posts?categories=${ID_VESTIBULAR}&per_page=13&_embed`, { 
       next: { revalidate: 60 } 
     });
     return await res.json();

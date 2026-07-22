@@ -1,8 +1,18 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Cores Principais - Clube do Concurseiro */
+  --brand-gold: #D4AF37;
+  --brand-gold-hover: #B8962E;
+  --brand-gold-light: #FFFBEB;
+  
+  --brand-navy: #0F172A;
+  --brand-dark: #1E293B;
+  --brand-bg: #F8FAFC;
+  
+  /* Status de Concursos */
+  --status-open: #059669;
+  --status-planned: #D97706;
 }
 
 @theme inline {

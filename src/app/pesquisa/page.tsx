@@ -20,7 +20,7 @@ function ResultadosPesquisa() {
       setCarregando(true);
       try {
         // Usa o parâmetro "search=" do WordPress REST API
-        const url = `https://fiibrasil.com/wp-json/wp/v2/posts?search=${encodeURIComponent(query as string)}&_embed&per_page=12`;
+        const url = `https://clubedoconcurseiro.com.br/wp-json/wp/v2/posts?search=${encodeURIComponent(query as string)}&_embed&per_page=12`;
         const res = await fetch(url);
         if (res.ok) {
           const dados = await res.json();

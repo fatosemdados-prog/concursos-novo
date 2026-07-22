@@ -19,7 +19,7 @@ export default function FeedNoticias() {
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(false);
 
-  const siteUrl = 'https://fiibrasil.com';
+  const siteUrl = 'https://clubedoconcurseiro.com.br';
 
   const carregarPosts = async () => {
     setLoading(true);
@@ -47,15 +47,30 @@ export default function FeedNoticias() {
         {posts.map((post) => {
           const imageUrl = post._embedded?.['wp:featuredmedia']?.[0]?.source_url;
           return (
-            <Link href={`/${post.slug}`} key={post.id} className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+            <Link 
+              href={`/${post.slug}`} 
+              key={post.id} 
+              className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-lg hover:border-[#D4AF37] transition-all group flex flex-col"
+            >
               {imageUrl && (
-                <div className="h-48 relative">
-                  <Image src={imageUrl} alt={post.title.rendered} fill className="object-cover" />
+                <div className="h-48 relative overflow-hidden">
+                  <Image 
+                    src={imageUrl} 
+                    alt={post.title.rendered} 
+                    fill 
+                    className="object-cover group-hover:scale-105 transition-transform duration-500" 
+                  />
                 </div>
               )}
-              <div className="p-4">
-                <h3 className="font-bold text-lg mb-2 leading-tight" dangerouslySetInnerHTML={{ __html: post.title.rendered }} />
-                <div className="text-sm text-gray-600 line-clamp-3" dangerouslySetInnerHTML={{ __html: post.excerpt.rendered }} />
+              <div className="p-5 flex flex-col flex-grow">
+                <h3 
+                  className="font-bold text-lg text-slate-800 mb-3 leading-tight group-hover:text-[#D4AF37] transition-colors" 
+                  dangerouslySetInnerHTML={{ __html: post.title.rendered }} 
+                />
+                <div 
+                  className="text-sm text-gray-500 line-clamp-3 mt-auto" 
+                  dangerouslySetInnerHTML={{ __html: post.excerpt.rendered.replace(/<\/?[^>]+(>|$)/g, "").replace(/\[&hellip;\]/g, "") }} 
+                />
               </div>
             </Link>
           );
@@ -66,7 +81,7 @@ export default function FeedNoticias() {
         <button 
           onClick={carregarPosts}
           disabled={loading}
-          className="bg-slate-900 text-white px-8 py-3 rounded-full font-bold hover:bg-blue-600 transition-colors"
+          className="bg-[#0F172A] text-white px-8 py-3 rounded-full font-extrabold hover:bg-[#D4AF37] hover:text-[#0F172A] transition-all disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-widest text-sm shadow-md"
         >
           {loading ? 'Carregando...' : 'Carregar mais notícias'}
         </button>

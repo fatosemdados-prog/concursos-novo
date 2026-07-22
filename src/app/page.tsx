@@ -4,11 +4,11 @@ import Image from 'next/image';
 import { AlertCircle, Newspaper, ArrowRight, Briefcase, GraduationCap, BookOpen } from 'lucide-react';
 
 // --- CONFIGURAÇÃO (ATUALIZE OS IDs ABAIXO) ---
-const ID_DESTAQUE = 15009; 
-const ID_EDITAIS = 15010;  
-const ID_CARREIRA = 2060;    // Substitua pelo ID de Carreira
-const ID_VESTIBULAR = 16;  // Substitua pelo ID de Vestibular
-const ID_ENEM = 7744;        // Substitua pelo ID de Enem e Sisu
+const ID_DESTAQUE = 7053; 
+const ID_EDITAIS = 56;  
+const ID_CARREIRA = 116;    // Substitua pelo ID de Carreira
+const ID_VESTIBULAR = 7054;  // Substitua pelo ID de Vestibular
+const ID_ENEM = 7055;        // Substitua pelo ID de Enem e Sisu
 
 const BANCA_LOGOS = [
   { name: 'Cebraspe', slug: 'cebraspe', img: '/logos/cebraspe.png' },
@@ -20,13 +20,13 @@ const BANCA_LOGOS = [
 async function getHomeData() {
   try {
     const [destaquesRes, editaisRes, vestibularRes, carreirasRes, enemRes, postsRes, tickerRes] = await Promise.all([
-      fetch(`https://fiibrasil.com/wp-json/wp/v2/posts?categories=${ID_DESTAQUE}&per_page=4&_embed`, { next: { revalidate: 60 } }),
-      fetch(`https://fiibrasil.com/wp-json/wp/v2/posts?categories=${ID_EDITAIS}&per_page=3&_embed`, { next: { revalidate: 60 } }),
-      fetch(`https://fiibrasil.com/wp-json/wp/v2/posts?categories=${ID_VESTIBULAR}&per_page=4&_embed`, { next: { revalidate: 60 } }),
-      fetch(`https://fiibrasil.com/wp-json/wp/v2/posts?categories=${ID_CARREIRA}&per_page=3&_embed`, { next: { revalidate: 60 } }),
-      fetch(`https://fiibrasil.com/wp-json/wp/v2/posts?categories=${ID_ENEM}&per_page=3&_embed`, { next: { revalidate: 60 } }),
-      fetch('https://fiibrasil.com/wp-json/wp/v2/posts?per_page=6&_embed', { next: { revalidate: 60 } }),
-      fetch('https://fiibrasil.com/wp-json/wp/v2/posts?per_page=5', { next: { revalidate: 60 } })
+      fetch(`https://clubedoconcurseiro.com.br/wp-json/wp/v2/posts?categories=${ID_DESTAQUE}&per_page=4&_embed`, { next: { revalidate: 60 } }),
+      fetch(`https://clubedoconcurseiro.com.br/wp-json/wp/v2/posts?categories=${ID_EDITAIS}&per_page=3&_embed`, { next: { revalidate: 60 } }),
+      fetch(`https://clubedoconcurseiro.com.br/wp-json/wp/v2/posts?categories=${ID_VESTIBULAR}&per_page=4&_embed`, { next: { revalidate: 60 } }),
+      fetch(`https://clubedoconcurseiro.com.br/wp-json/wp/v2/posts?categories=${ID_CARREIRA}&per_page=3&_embed`, { next: { revalidate: 60 } }),
+      fetch(`https://clubedoconcurseiro.com.br/wp-json/wp/v2/posts?categories=${ID_ENEM}&per_page=3&_embed`, { next: { revalidate: 60 } }),
+      fetch('https://clubedoconcurseiro.com.br/wp-json/wp/v2/posts?per_page=6&_embed', { next: { revalidate: 60 } }),
+      fetch('https://clubedoconcurseiro.com.br/wp-json/wp/v2/posts?per_page=5', { next: { revalidate: 60 } })
     ]);
 
     return { 

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 async function getNoticias() {
   try {
     // Buscamos as últimas 18 notícias do site
-    const url = 'https://fiibrasil.com/wp-json/wp/v2/posts?per_page=18&_embed';
+    const url = 'https://clubedoconcurseiro.com.br/wp-json/wp/v2/posts?per_page=18&_embed';
     const res = await fetch(url, { next: { revalidate: 60 } });
     
     if (!res.ok) return [];

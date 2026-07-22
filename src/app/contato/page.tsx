@@ -10,10 +10,10 @@ export default function ContatoPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           <div className="md:col-span-2 bg-white p-8 rounded-2xl shadow-sm border border-gray-200">
-    <form action="https://formsubmit.co/contato@fiibrasil.com" method="POST" className="space-y-6">
+    <form action="https://formsubmit.co/contato@clubedoconcurseiro.com.br" method="POST" className="space-y-6">
   {/* Desativa o captcha chato e escolhe a página de sucesso */}
   <input type="hidden" name="_captcha" value="false" />
-  <input type="hidden" name="_next" value="https://fiibrasil.com/contato?sucesso=true" />
+  <input type="hidden" name="_next" value="https://clubedoconcurseiro.com.br/contato?sucesso=true" />
 
   <div>
     <label className="block text-sm font-bold text-slate-700 mb-2">Nome Completo</label>
@@ -36,7 +36,7 @@ export default function ContatoPage() {
           <div className="space-y-6">
             <div className="bg-slate-900 text-white p-6 rounded-2xl">
               <h3 className="font-bold text-lg mb-4 flex items-center gap-2"><Mail className="w-5 h-5 text-blue-400" /> E-mail Direto</h3>
-              <p className="text-slate-300 text-sm">contato@fiibrasil.com</p>
+              <p className="text-slate-300 text-sm">contato@clubedoconcurseiro.com.br</p>
             </div>
             <div className="bg-slate-100 p-6 rounded-2xl border border-gray-200">
               <h3 className="font-bold text-lg mb-4 text-slate-800 flex items-center gap-2"><MapPin className="w-5 h-5 text-blue-600" /> Redação</h3>

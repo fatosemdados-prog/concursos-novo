@@ -20,12 +20,12 @@ interface Banca {
 async function getBancas(): Promise<Banca[]> {
   try {
     // Pede até 100 bancas, ordenando pelas maiores (com mais concursos) primeiro
-    let url = 'https://fiibrasil.com/wp-json/wp/v2/banca?per_page=100&orderby=count&order=desc';
+    let url = 'https://clubedoconcurseiro.com.br/wp-json/wp/v2/banca?per_page=100&orderby=count&order=desc';
     let res = await fetch(url, { next: { revalidate: 3600 } }); // Atualiza de hora em hora
     
     // Tenta no plural caso o WordPress tenha salvo a rota assim
     if (!res.ok) {
-      url = 'https://fiibrasil.com/wp-json/wp/v2/bancas?per_page=100&orderby=count&order=desc';
+      url = 'https://clubedoconcurseiro.com.br/wp-json/wp/v2/bancas?per_page=100&orderby=count&order=desc';
       res = await fetch(url, { next: { revalidate: 3600 } });
     }
 
