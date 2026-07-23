@@ -8,7 +8,7 @@ const ID_ENEM = 7744; // COLOQUE AQUI O ID DA SUA CATEGORIA "ENEM E SISU"
 
 async function getEnemPosts() {
   try {
-    const res = await fetch(`https://clubedoconcurseiro.com.br/wp-json/wp/v2/posts?categories=${ID_ENEM}&per_page=13&_embed`, { 
+    const res = await fetch(`https://api.clubedoconcurseiro.com.br/wp-json/wp/v2/posts?categories=${ID_ENEM}&per_page=13&_embed`, { 
       next: { revalidate: 60 } 
     });
     return await res.json();

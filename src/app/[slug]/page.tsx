@@ -137,7 +137,7 @@ function formatarDataCurta(dateString: string | undefined) {
 
 // --- FUNÇÕES DE BUSCA E METADADOS DINÂMICOS (SEO) ---
 async function getPost(slug: string) {
-  const url = `https://clubedoconcurseiro.com.br/wp-json/wp/v2/posts?slug=${slug}&_embed`;
+  const url = `https://api.clubedoconcurseiro.com.br/wp-json/wp/v2/posts?slug=${slug}&_embed`;
   const res = await fetch(url, { next: { revalidate: 60 } });
   if (!res.ok) return null;
   const posts = await res.json();
@@ -147,10 +147,10 @@ async function getPost(slug: string) {
 async function getRelatedPosts(categoryId: number | null, estadoId: number | null, currentPostId: number) {
   try {
     let url = categoryId 
-      ? `https://clubedoconcurseiro.com.br/wp-json/wp/v2/posts?categories=${categoryId}&exclude=${currentPostId}&per_page=6&_embed` 
+      ? `https://api.clubedoconcurseiro.com.br/wp-json/wp/v2/posts?categories=${categoryId}&exclude=${currentPostId}&per_page=6&_embed` 
       : estadoId 
-        ? `https://clubedoconcurseiro.com.br/wp-json/wp/v2/posts?estado=${estadoId}&exclude=${currentPostId}&per_page=6&_embed` 
-        : `https://clubedoconcurseiro.com.br/wp-json/wp/v2/posts?exclude=${currentPostId}&per_page=6&_embed`;
+        ? `https://api.clubedoconcurseiro.com.br/wp-json/wp/v2/posts?estado=${estadoId}&exclude=${currentPostId}&per_page=6&_embed` 
+        : `https://api.clubedoconcurseiro.com.br/wp-json/wp/v2/posts?exclude=${currentPostId}&per_page=6&_embed`;
     const res = await fetch(url, { next: { revalidate: 60 } });
     if (!res.ok) return [];
     return await res.json();

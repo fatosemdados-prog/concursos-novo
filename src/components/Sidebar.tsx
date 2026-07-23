@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 // Função para buscar termos de uma taxonomia
 async function getTerms(taxonomia: string) {
-  const res = await fetch(`https://clubedoconcurseiro.com.br/wp-json/wp/v2/${taxonomia}?per_page=20`, { next: { revalidate: 3600 } });
+  const res = await fetch(`https://api.clubedoconcurseiro.com.br/wp-json/wp/v2/${taxonomia}?per_page=20`, { next: { revalidate: 3600 } });
   if (!res.ok) return [];
   return res.json();
 }

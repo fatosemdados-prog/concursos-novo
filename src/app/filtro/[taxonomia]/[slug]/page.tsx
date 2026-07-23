@@ -31,13 +31,13 @@ async function getPostsPorFiltro(taxonomia: string, slug: string, page: number) 
   try {
     // 1. Define se o WP está usando o nome no singular ou no plural para a API
     let restBase = taxonomia; // ex: 'estado'
-    let urlTermo = `https://clubedoconcurseiro.com.br/wp-json/wp/v2/${restBase}?slug=${slug}`;
+    let urlTermo = `https://api.clubedoconcurseiro.com.br/wp-json/wp/v2/${restBase}?slug=${slug}`;
     let resTermo = await fetch(urlTermo, { next: { revalidate: 60 } });
 
     // Se falhar no singular, tenta no plural (ex: 'estados'), que é o padrão oculto do WP
     if (!resTermo.ok || (await resTermo.clone().json()).length === 0) {
       restBase = taxonomia.endsWith('s') ? taxonomia : `${taxonomia}s`;
-      urlTermo = `https://clubedoconcurseiro.com.br/wp-json/wp/v2/${restBase}?slug=${slug}`;
+      urlTermo = `https://api.clubedoconcurseiro.com.br/wp-json/wp/v2/${restBase}?slug=${slug}`;
       resTermo = await fetch(urlTermo, { next: { revalidate: 60 } });
     }
 
@@ -53,7 +53,7 @@ async function getPostsPorFiltro(taxonomia: string, slug: string, page: number) 
     const termId = dadosTermo[0].id;
 
     // 3. Busca as notícias usando o ID numérico e o número da página atual
-    const urlPosts = `https://clubedoconcurseiro.com.br/wp-json/wp/v2/posts?${restBase}=${termId}&_embed&per_page=12&page=${page}`;
+    const urlPosts = `https://api.clubedoconcurseiro.com.br/wp-json/wp/v2/posts?${restBase}=${termId}&_embed&per_page=12&page=${page}`;
     const resPosts = await fetch(urlPosts, { next: { revalidate: 60 } });
     
     if (!resPosts.ok) return { posts: [], totalPages: 1 };

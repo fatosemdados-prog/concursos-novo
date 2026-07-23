@@ -92,7 +92,7 @@ function getStatusConcurso(acf: any) {
 // --- FUNÇÃO DE BUSCA (ORDENADA PELA ÚLTIMA ATUALIZAÇÃO) ---
 async function getPostsAtualizados() {
   // O segredo aqui é o & _fields=... no final da URL
-  const url = `https://clubedoconcurseiro.com.br/wp-json/wp/v2/posts?per_page=100&orderby=modified&order=desc&_fields=id,date,modified,slug,title,acf`;
+  const url = `https://api.clubedoconcurseiro.com.br/wp-json/wp/v2/posts?per_page=100&orderby=modified&order=desc&_fields=id,date,modified,slug,title,acf`;
   
   const res = await fetch(url, { next: { revalidate: 60 } });
   if (!res.ok) return [];

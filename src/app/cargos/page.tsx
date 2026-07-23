@@ -13,7 +13,7 @@ async function getCargos() {
 
   try {
     while (pagina <= totalPaginas) {
-      const res = await fetch(`https://clubedoconcurseiro.com.br/wp-json/wp/v2/cargo?orderby=count&order=desc&per_page=100&page=${pagina}`, {
+      const res = await fetch(`https://api.clubedoconcurseiro.com.br/wp-json/wp/v2/cargo?orderby=count&order=desc&per_page=100&page=${pagina}`, {
         next: { revalidate: 3600 } // Atualiza o cache a cada 1 hora
       });
 
