@@ -28,7 +28,7 @@ async function getHomeData() {
       fetch('https://clubedoconcurseiro.com.br/wp-json/wp/v2/posts?per_page=6&_embed', { next: { revalidate: 60 } }),
       fetch('https://clubedoconcurseiro.com.br/wp-json/wp/v2/posts?per_page=5', { next: { revalidate: 60 } })
     ]);
-
+ 
     return { 
       destaques: await destaquesRes.json(), 
       editais: await editaisRes.json(), 
